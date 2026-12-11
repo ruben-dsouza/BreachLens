@@ -4,770 +4,848 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BreachLens — Bento Security Cockpit</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet" />
-
   <style>
-    /* =========================================================================
-       MATERIAL DESIGN 3 + BENTO SECURITY COCKPIT TOKENS
-       ========================================================================= */
-    :root,
-    [data-theme="dark"] {
-      --bg-canvas: #111318;
-      --bg-tile: #191c22;
-      --bg-tile-elevated: #22262e;
-      --bg-tile-highest: #2c313a;
-      --bg-input: #0e1015;
-
-      --text-primary: #e4e6ed;
-      --text-secondary: #9ea4b3;
-      --text-muted: #767c8c;
-
-      --primary: #a8c7fa;
-      --on-primary: #062e6f;
-      --primary-container: #1a73e8;
-      --on-primary-container: #ffffff;
-      --primary-tonal: rgba(168, 199, 250, 0.14);
-
-      --tertiary: #6dd58c;
-      --on-tertiary: #003919;
-      --tertiary-container: #134e27;
-      --on-tertiary-container: #c4eed0;
-
-      --warning: #fbbf24;
-      --warning-container: rgba(251, 191, 36, 0.14);
-
-      --error: #ffb4ab;
-      --error-container: #7f1d1d;
-      --on-error-container: #fee2e2;
-
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --ring-track: #2c313a;
-      --shadow-tile: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
-    }
-
-    [data-theme="light"] {
-      --bg-canvas: #f8f9fc;
-      --bg-tile: #ffffff;
-      --bg-tile-elevated: #eff2f7;
-      --bg-tile-highest: #e4e8f0;
-      --bg-input: #ffffff;
-
-      --text-primary: #14171f;
-      --text-secondary: #4a5162;
-      --text-muted: #6b7280;
-
-      --primary: #1a73e8;
-      --on-primary: #ffffff;
-      --primary-container: #1a73e8;
-      --on-primary-container: #ffffff;
-      --primary-tonal: rgba(26, 115, 232, 0.1);
-
-      --tertiary: #15803d;
-      --on-tertiary: #ffffff;
-      --tertiary-container: #dcfce7;
-      --on-tertiary-container: #14532d;
-
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --surface-3: #e3e9f4;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #d1d9e6;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --primary-soft: #dbeafe;
+      --primary-soft-fg: #1e3a8a;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --success-fg: #14532d;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --danger-fg: #7f1d1d;
       --warning: #b45309;
-      --warning-container: #fef3c7;
-
-      --error: #b91c1c;
-      --error-container: #fee2e2;
-      --on-error-container: #7f1d1d;
-
-      --border-subtle: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(15, 23, 42, 0.2);
-      --ring-track: #e4e8f0;
-      --shadow-tile: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+      --warning-soft: #fef3c7;
+      --warning-fg: #78350f;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     }
 
-    * { box-sizing: border-box; }
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-2: #1b2334;
+      --surface-3: #242f45;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #263147;
+      --primary: #60a5fa;
+      --primary-fg: #081226;
+      --primary-soft: #172554;
+      --primary-soft-fg: #bfdbfe;
+      --success: #4ade80;
+      --success-soft: #052e16;
+      --success-fg: #bbf7d0;
+      --danger: #f87171;
+      --danger-soft: #450a0a;
+      --danger-fg: #fecaca;
+      --warning: #fbbf24;
+      --warning-soft: #451a03;
+      --warning-fg: #fde68a;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    }
-
-    .font-mono-code {
-      font-family: 'Roboto Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
       vertical-align: middle;
-      line-height: 1;
       user-select: none;
     }
-    .material-symbols-outlined.filled {
-      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
     }
 
-    /* Bento Tiles */
-    .bento-tile {
-      background-color: var(--bg-tile);
-      border: 1px solid var(--border-subtle);
-      border-radius: 26px;
-      box-shadow: var(--shadow-tile);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+    /* Top App Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .bento-subcard {
-      background-color: var(--bg-tile-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      transition: border-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
-    }
-    .bento-subcard:hover {
-      border-color: var(--border-strong);
-    }
-    .bento-subcard.is-fixed {
-      border-color: var(--tertiary);
-      opacity: 0.78;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    /* Bento Top Grid */
-    .bento-top-grid {
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: var(--primary-fg);
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 1.25rem;
-    }
-    @media (max-width: 860px) {
-      .bento-top-grid {
-        grid-template-columns: 1fr;
-      }
+      place-items: center;
+      font-weight: 700;
     }
 
-    /* M3 Pill Buttons */
-    .m3-btn-primary {
-      display: inline-flex;
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-      height: 46px;
-      padding: 0 24px;
-      border-radius: 9999px;
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: none;
-      cursor: pointer;
-      transition: filter 0.15s ease, transform 0.1s ease;
-      white-space: nowrap;
-      text-decoration: none;
+      flex-wrap: wrap;
     }
-    .m3-btn-primary:hover { filter: brightness(1.08); }
-    .m3-btn-primary:active { transform: scale(0.98); }
-    .m3-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .m3-btn-outlined {
+    .badge-free {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--success-soft);
+      color: var(--success-fg);
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      height: 38px;
-      padding: 0 15px;
-      border-radius: 9999px;
-      background-color: transparent;
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
       font-weight: 600;
-      font-size: 0.8rem;
       cursor: pointer;
-      transition: background-color 0.15s ease;
-      white-space: nowrap;
       text-decoration: none;
-    }
-    .m3-btn-outlined:hover {
-      background-color: var(--bg-tile-elevated);
+      transition: all 0.15s ease;
     }
 
-    .fix-pill {
-      display: inline-flex;
+    .btn-pill:hover {
+      background: var(--surface-2);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--primary);
+    }
+
+    .btn-done {
+      background: var(--success-soft) !important;
+      color: var(--success-fg) !important;
+      border-color: transparent !important;
+    }
+
+    /* Disclaimer Banner */
+    .disclaimer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .disclaimer-header {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 15px;
-      border-radius: 9999px;
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      font-weight: 600;
-      font-size: 0.8rem;
-      text-decoration: none;
-      border: none;
+      justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
-      transition: filter 0.15s ease, background-color 0.2s ease;
-      white-space: nowrap;
-    }
-    .fix-pill:hover { filter: brightness(1.1); }
-    .fix-pill.done {
-      background-color: var(--tertiary-container);
-      color: var(--on-tertiary-container);
     }
 
-    /* M3 Segmented Mode Bar */
-    .m3-segmented {
+    .disclaimer-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .disclaimer-body {
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 6px;
+    }
+
+    .disclaimer-body.hidden { display: none; }
+
+    /* Segmented Mode Tabs */
+    .mode-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background-color: var(--bg-tile);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
       padding: 4px;
+      margin-bottom: 18px;
       gap: 4px;
     }
-    @media (max-width: 640px) {
-      .m3-segmented {
-        grid-template-columns: 1fr;
-        border-radius: 20px;
-      }
-    }
-    .m3-seg-btn {
+
+    .mode-tab {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 10px 14px;
-      border-radius: 9999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: transparent;
+      border-radius: var(--radius-pill);
       border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .m3-seg-btn:hover:not(.active) {
-      color: var(--text-primary);
-      background-color: var(--bg-tile-elevated);
-    }
-    .m3-seg-btn.active {
-      background-color: var(--primary-tonal);
-      color: var(--primary);
+
+    .mode-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary-soft-fg);
     }
 
-    /* Filter Chips */
-    .filter-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      height: 32px;
-      padding: 0 13px;
-      border-radius: 9999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background-color: var(--bg-tile-elevated);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .filter-chip:hover { color: var(--text-primary); }
-    .filter-chip.active {
-      background-color: var(--primary-tonal);
-      color: var(--primary);
-      border-color: var(--primary);
+    @media (max-width: 680px) {
+      .mode-tabs { grid-template-columns: 1fr; border-radius: var(--radius-lg); }
     }
 
-    /* Source Badges */
-    .src-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 9px;
-      border-radius: 8px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      background-color: var(--bg-tile-highest);
-      color: var(--text-secondary);
-    }
-    .src-badge.stealer {
-      background-color: var(--error-container);
-      color: var(--on-error-container);
+    /* Panels */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
     }
 
-    /* Inputs */
-    .cockpit-input {
-      width: 100%;
-      height: 48px;
-      padding: 0 16px 0 44px;
-      border-radius: 16px;
-      background-color: var(--bg-input);
-      color: var(--text-primary);
-      border: 1.5px solid var(--border-strong);
-      font-size: 0.92rem;
-      transition: border-color 0.15s ease;
-    }
-    .cockpit-input:focus {
-      outline: none;
-      border-color: var(--primary);
+    .card h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
-    /* Toggle Switch */
-    .switch-track {
-      width: 44px;
-      height: 24px;
-      border-radius: 9999px;
-      background-color: var(--bg-tile-highest);
-      border: 1px solid var(--border-strong);
+    .card-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input-wrap {
+      flex: 1;
+      min-width: 240px;
       position: relative;
-      transition: background-color 0.2s ease;
-      cursor: pointer;
-      flex-shrink: 0;
+      display: flex;
+      align-items: center;
     }
-    .switch-track.on {
-      background-color: var(--primary-container);
-      border-color: var(--primary-container);
-    }
-    .switch-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background-color: #ffffff;
+
+    .input-wrap .material-symbols-outlined {
       position: absolute;
-      top: 2px;
-      left: 2px;
-      transition: transform 0.2s ease;
-    }
-    .switch-track.on .switch-thumb {
-      transform: translateX(20px);
+      left: 14px;
+      color: var(--text-muted);
     }
 
-    /* SVG Ring Animation */
-    .progress-ring-circle {
-      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
+    input[type="email"], input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
     }
 
-    /* Linear Loader */
-    .linear-loader {
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    .toggle-vis {
+      position: absolute;
+      right: 10px;
+      background: var(--surface-3);
+      border: none;
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .engine-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Progress Bar */
+    .loader-bar {
       height: 4px;
       width: 100%;
-      background-color: var(--bg-tile-highest);
-      border-radius: 9999px;
+      background: var(--surface-2);
+      border-radius: 4px;
       overflow: hidden;
-      position: relative;
+      margin-top: 14px;
+      display: none;
     }
-    .linear-loader-bar {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 40%;
-      background-color: var(--primary);
-      border-radius: 9999px;
-      animation: slideLoader 1.3s infinite ease-in-out;
+    .loader-bar.active { display: block; }
+    .loader-bar::after {
+      content: "";
+      display: block;
+      height: 100%;
+      width: 38%;
+      background: var(--primary);
+      animation: slide 1.1s infinite ease-in-out;
     }
-    @keyframes slideLoader {
-      0% { left: -42%; }
-      100% { left: 104%; }
+    @keyframes slide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+
+    /* Bento Grid Layout */
+    .bento-top {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .bento-top { grid-template-columns: 1fr; }
+    }
+
+    .bento-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Progress Ring */
+    .ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ring-svg {
+      width: 96px;
+      height: 96px;
+      transform: rotate(-90deg);
+      flex-shrink: 0;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--surface-3);
+      stroke-width: 9;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 9;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.4s ease, stroke 0.3s ease;
+    }
+
+    .ring-stats h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .stat-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .stat-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+    }
+
+    /* Core Accounts Quick-Lock */
+    .core-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Stealer Alert */
+    .stealer-banner {
+      background: var(--danger-soft);
+      color: var(--danger-fg);
+      border: 1px solid var(--danger);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    /* Filter Bar & Focus Mode */
+    .matrix-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .breach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .breach-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .breach-item.fixed {
+      opacity: 0.68;
+      border-color: var(--success);
+    }
+
+    .breach-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .breach-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .breach-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .breach-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .tag-source {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary-soft-fg);
+    }
+
+    .tag-stealer {
+      background: var(--danger-soft);
+      color: var(--danger-fg);
+    }
+
+    .breach-data {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    /* Focus Mode Card */
+    .focus-card {
+      background: var(--surface-2);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Password Alert Box */
+    .alert-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .alert-box.danger {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger-fg);
+      border: 1px solid var(--danger);
+    }
+
+    .alert-box.safe {
+      display: block;
+      background: var(--success-soft);
+      color: var(--success-fg);
+      border: 1px solid var(--success);
+    }
+
+    .leak-sources-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(248, 113, 113, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* CSV Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.84rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--text-muted); font-weight: 600; }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Snackbar Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2.5" style="background-color: var(--bg-tile-highest); color: var(--text-primary); border: 1px solid var(--border-strong);">
-    <span class="material-symbols-outlined text-[18px]" style="color: var(--tertiary);">check_circle</span>
-    <span id="toastMsg"></span>
-  </div>
-
-  <!-- Compact Top Header Bar -->
-  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-canvas) 88%, transparent); border-color: var(--border-subtle);">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style="background-color: var(--primary-container); color: #ffffff;">
-          <span class="material-symbols-outlined filled text-[22px]">shield_lock</span>
+<body>
+  <div class="container">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <span class="material-symbols-outlined">shield_lock</span>
         </div>
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">BreachLens</h1>
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">
-              <span class="material-symbols-outlined text-[13px]">verified_user</span>
-              100% Free &amp; Zero-Knowledge
-            </span>
-          </div>
-          <p class="text-xs hidden sm:block" style="color: var(--text-secondary);">
-            Bento Security Cockpit • Multi-Engine Breach Scanner &amp; One-Click Account Fixer
-          </p>
+          <h1>
+            BreachLens
+            <span class="badge-free">100% Free &amp; Zero-Knowledge</span>
+          </h1>
+          <p>Multi-Engine Breach &amp; Infostealer Scanner + One-Click Account Fixer</p>
         </div>
       </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <button onclick="resetFixedProgress()" class="m3-btn-outlined" title="Clear all Opened markers">
-          <span class="material-symbols-outlined text-[16px]">restart_alt</span>
-          <span>Reset Progress (<span id="fixedCountBadge">0</span>)</span>
+      <div class="topbar-actions">
+        <button class="btn-pill" id="resetBtn" onclick="resetProgress()">
+          <span class="material-symbols-outlined">refresh</span>
+          <span id="resetCount">Reset (0)</span>
         </button>
-
-        <button onclick="toggleTheme()" class="w-9 h-9 rounded-full flex items-center justify-center border cursor-pointer" style="border-color: var(--border-strong); color: var(--text-primary);" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">
-          <span class="material-symbols-outlined text-[19px]" id="themeIcon">light_mode</span>
+        <button class="btn-pill" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+          <span class="material-symbols-outlined" id="themeIcon">light_mode</span>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
-
-    <!-- Collapsible Plain-English Disclaimer Card -->
-    <section class="bento-tile p-4 sm:px-5 sm:py-4">
-      <div class="flex items-start gap-3">
-        <span class="material-symbols-outlined text-[20px] mt-0.5 shrink-0" style="color: var(--primary);">info</span>
-        <div class="flex-1 text-xs sm:text-sm space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold">Privacy &amp; Coverage Disclaimer</span>
-            <button onclick="toggleDisclaimer()" id="disclaimerToggleBtn" class="text-xs font-semibold underline cursor-pointer" style="color: var(--primary);">
-              Hide
-            </button>
-          </div>
-          <ul id="disclaimerBody" class="space-y-1 list-disc pl-4 leading-relaxed" style="color: var(--text-secondary);">
-            <li><strong style="color: var(--text-primary);">100% Free &amp; Client-Side:</strong> Your email, passwords, and CSV exports never leave your browser. Zero tracking, zero accounts, zero paywalls.</li>
-            <li><strong style="color: var(--text-primary);">Public OSINT Boundaries:</strong> Searches free public breach &amp; stealer indexes (<em>XposedOrNot</em>, <em>Hudson Rock Cavalier</em>, <em>LeakCheck Public</em>, and <em>HIBP Pwned Passwords</em>). Unlike paid dark-web feeds, private leaks may not appear—0 results does not guarantee 100% immunity.</li>
-            <li><strong style="color: var(--text-primary);">Lock Down Fully:</strong> Clicking <strong>Fix Now ↗</strong> opens that website's official password page. Always <strong>sign out of all other devices</strong> and turn on <strong>Two-Factor Authentication (2FA)</strong>.</li>
-          </ul>
+    <!-- Disclaimer Banner -->
+    <section class="disclaimer-card">
+      <div class="disclaimer-header" onclick="toggleDisclaimer()">
+        <div class="disclaimer-title">
+          <span class="material-symbols-outlined" style="color:var(--primary)">info</span>
+          Important Privacy &amp; Coverage Disclaimer — Please Read
         </div>
+        <span class="link-btn" id="disclaimerToggleText">Hide details</span>
+      </div>
+      <div class="disclaimer-body" id="disclaimerBody">
+        <div>• <strong>100% Free &amp; Zero-Knowledge:</strong> Everything runs locally in your browser. Your email address, passwords, and CSV files are never sent to or stored on any BreachLens server.</div>
+        <div>• <strong>Public OSINT Coverage Limits:</strong> BreachLens queries free public breach and infostealer indexes (<em>XposedOrNot, Hudson Rock Cavalier, LeakCheck Public, and HIBP Pwned Passwords</em>). Like any free scanner, it cannot inspect private dark-web feeds—zero results does not guarantee complete safety.</div>
+        <div>• <strong>You Stay in Control:</strong> Clicking <strong>"Fix Now"</strong> opens that site's official password-change page in a new tab. For complete protection, always <strong>sign out of other devices</strong> and enable <strong>Two-Factor Authentication (2FA)</strong>.</div>
       </div>
     </section>
 
-    <!-- Segmented 3-Mode Navigation -->
-    <nav class="m3-segmented" role="tablist">
-      <button onclick="switchTab('emailTab')" id="tab-emailTab" class="m3-seg-btn active" role="tab">
-        <span class="material-symbols-outlined text-[18px]">mail_lock</span>
-        <span>Email &amp; Stealer Scan</span>
+    <!-- Mode Switcher -->
+    <nav class="mode-tabs">
+      <button class="mode-tab active" data-tab="emailTab" onclick="switchTab('emailTab', this)">
+        <span class="material-symbols-outlined">mark_email_unread</span>
+        Email &amp; Stealer Scan
       </button>
-      <button onclick="switchTab('passwordTab')" id="tab-passwordTab" class="m3-seg-btn" role="tab">
-        <span class="material-symbols-outlined text-[18px]">password</span>
-        <span>Password Strength Check</span>
+      <button class="mode-tab" data-tab="passwordTab" onclick="switchTab('passwordTab', this)">
+        <span class="material-symbols-outlined">password</span>
+        Password Leak Check
       </button>
-      <button onclick="switchTab('csvTab')" id="tab-csvTab" class="m3-seg-btn" role="tab">
-        <span class="material-symbols-outlined text-[18px]">upload_file</span>
-        <span>Vault CSV Audit</span>
+      <button class="mode-tab" data-tab="csvTab" onclick="switchTab('csvTab', this)">
+        <span class="material-symbols-outlined">upload_file</span>
+        Vault CSV Audit
       </button>
     </nav>
 
-    <!-- =================================================================== -->
-    <!-- MODE 1: EMAIL & STEALER SCAN + BENTO SECURITY COCKPIT               -->
-    <!-- =================================================================== -->
-    <section id="emailTab" class="space-y-5">
+    <!-- TAB 1: Email & Stealer Scan -->
+    <section id="emailTab" class="panel active">
+      <div class="card">
+        <h2>Check your email across 3 public breach &amp; infostealer databases</h2>
+        <p class="card-sub">Queries XposedOrNot, Hudson Rock Cavalier stealer logs, and LeakCheck Public simultaneously in your browser.</p>
+        <div class="input-row">
+          <div class="input-wrap">
+            <span class="material-symbols-outlined">alternate_email</span>
+            <input type="email" id="emailInput" placeholder="you@example.com" onkeydown="if(event.key==='Enter') runEmailScan()" />
+          </div>
+          <button class="btn-pill btn-primary" onclick="runEmailScan()">
+            <span class="material-symbols-outlined">search</span>
+            Scan Email
+          </button>
+        </div>
+        <div class="meta-row">
+          <div class="engine-chips">
+            <span>Active engines:</span>
+            <span class="chip">XposedOrNot</span>
+            <span class="chip">Hudson Rock Stealer Logs</span>
+            <span class="chip">LeakCheck Public</span>
+          </div>
+          <button class="link-btn" onclick="loadDemoResults()">Preview Demo Results</button>
+        </div>
+        <div class="loader-bar" id="scanLoader"></div>
+      </div>
 
-      <!-- Search Tile -->
-      <div class="bento-tile p-5 sm:p-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3.5">
+      <!-- Bento Results Container -->
+      <div id="resultsContainer" style="display:none;">
+        <div id="stealerBanner" class="stealer-banner" style="display:none;">
+          <span class="material-symbols-outlined">warning</span>
           <div>
-            <h2 class="text-base sm:text-lg font-bold">Scan Email Across 3 Breach &amp; Infostealer Engines</h2>
-            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
-              Finds leaked website accounts and malware stealer logs, then gives you one-click password reset links.
-            </p>
-          </div>
-          <button type="button" onclick="loadDemoResults()" class="self-start md:self-center text-xs font-semibold px-3.5 py-1.5 rounded-full cursor-pointer" style="background-color: var(--primary-tonal); color: var(--primary);">
-            Preview Demo Results ✨
-          </button>
-        </div>
-
-        <form onsubmit="handleEmailScan(event)" class="flex flex-col sm:flex-row gap-3">
-          <div class="relative flex-1 flex items-center">
-            <span class="material-symbols-outlined absolute left-3.5 text-[20px] pointer-events-none" style="color: var(--text-muted);">alternate_email</span>
-            <input type="email" id="emailInput" required placeholder="Enter your email address (e.g., you@gmail.com)" class="cockpit-input" />
-          </div>
-          <button type="submit" id="scanBtn" class="m3-btn-primary h-[48px] px-7 shrink-0">
-            <span class="material-symbols-outlined text-[20px]">radar</span>
-            <span>Scan Email</span>
-          </button>
-        </form>
-
-        <div class="mt-3.5 flex flex-wrap items-center gap-2 text-xs" style="color: var(--text-muted);">
-          <span>Parallel engines:</span>
-          <span class="src-badge">XposedOrNot</span>
-          <span class="src-badge">Hudson Rock Stealer Logs</span>
-          <span class="src-badge">LeakCheck Public</span>
-        </div>
-      </div>
-
-      <!-- Loading Indicator -->
-      <div id="emailLoading" class="hidden bento-tile p-6 space-y-3">
-        <div class="linear-loader"><div class="linear-loader-bar"></div></div>
-        <div class="text-center">
-          <p class="text-sm font-bold">Scanning XposedOrNot, Hudson Rock &amp; LeakCheck Public...</p>
-          <p class="text-xs" style="color: var(--text-secondary);">Deduplicating exposures locally in your browser</p>
-        </div>
-      </div>
-
-      <!-- ================================================================= -->
-      <!-- BENTO SECURITY COCKPIT GRID (APPEARS AFTER SCAN OR DEMO)          -->
-      <!-- ================================================================= -->
-      <div id="cockpitWrapper" class="hidden space-y-5">
-
-        <!-- Engine Telemetry Bar -->
-        <div id="engineTelemetryBar" class="bento-tile px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
-
-        <!-- Infostealer Warning Banner (Shown if Hudson Rock detects stealer logs) -->
-        <div id="stealerAlertBanner" class="hidden rounded-[24px] p-5" style="background-color: var(--error-container); color: var(--on-error-container);">
-          <div class="flex items-start gap-3.5">
-            <span class="material-symbols-outlined filled text-[26px] shrink-0 mt-0.5">warning</span>
-            <div class="space-y-1">
-              <h3 class="text-base font-extrabold">Malware Infostealer Log Detected</h3>
-              <p class="text-xs sm:text-sm leading-relaxed opacity-95">
-                This email was found in an <strong>infostealer log</strong> (which steals saved browser passwords and active login cookies). <strong>Change your Google / main email password first</strong>, then click <strong>"Sign out of all devices"</strong> on Google, Discord, and GitHub.
-              </p>
-              <div id="stealerAlertMeta" class="text-xs font-mono-code pt-1 font-semibold"></div>
-            </div>
+            <strong>Malware Infostealer Log Detected!</strong><br />
+            <span id="stealerBannerText">Saved browser logins or session cookies were exposed on a compromised device. Change your primary Google/email password first and sign out of all sessions.</span>
           </div>
         </div>
 
-        <!-- TOP BENTO ROW: 2-Column Grid (1fr 1.35fr) -->
-        <div class="bento-top-grid">
-
-          <!-- TOP-LEFT BENTO TILE: Live Exposure & Containment Ring -->
-          <div class="bento-tile p-5 sm:p-6 flex flex-col justify-between gap-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono-code uppercase tracking-wider font-semibold" style="color: var(--text-secondary);">Containment Posture</span>
-              <span id="postureStatusPill" class="px-3 py-1 rounded-full text-xs font-bold" style="background-color: var(--error-container); color: var(--on-error-container);">Needs Action</span>
-            </div>
-
-            <div class="flex items-center gap-5 my-1">
-              <!-- Animated SVG Progress Ring -->
-              <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
-                <svg class="w-28 h-28" viewBox="0 0 112 112">
-                  <circle cx="56" cy="56" r="46" fill="none" stroke="var(--ring-track)" stroke-width="10" />
-                  <circle id="containmentRingCircle" class="progress-ring-circle" cx="56" cy="56" r="46" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" />
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span id="ringPercentText" class="text-2xl font-extrabold font-display">0%</span>
-                  <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Secured</span>
+        <!-- Bento Top Grid -->
+        <div class="bento-top">
+          <!-- Left Tile: Containment Progress Ring -->
+          <div class="bento-tile">
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 100 100">
+                <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+                <circle class="ring-fg" id="progressRing" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+              </svg>
+              <div class="ring-stats">
+                <div style="font-size:0.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;" id="ringStatusLabel">Needs Action</div>
+                <h3 id="ringHeadline">0 of 0 Accounts Opened</h3>
+                <p style="font-size:0.8rem;color:var(--text-muted);" id="ringSubtext">Click "Fix Now" on each card to open its password page.</p>
+                <div class="stat-pills">
+                  <span class="stat-pill" id="breachCountPill">0 Breaches</span>
+                  <span class="stat-pill" id="stealerCountPill">0 Stealer Hits</span>
                 </div>
               </div>
-
-              <div class="space-y-1.5">
-                <div id="ringFractionHeadline" class="text-lg sm:text-xl font-extrabold">0 of 0 fixed</div>
-                <p id="ringSubtext" class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                  Click <strong>Fix Now ↗</strong> on each exposed site and your core accounts to lock attackers out.
-                </p>
-              </div>
-            </div>
-
-            <!-- Mini Stat Counters -->
-            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t" style="border-color: var(--border-subtle);">
-              <div class="rounded-2xl px-3.5 py-2.5" style="background-color: var(--bg-tile-elevated);">
-                <div class="text-[11px]" style="color: var(--text-secondary);">Website Breaches</div>
-                <div id="statBreachCount" class="text-lg font-extrabold font-mono-code">0</div>
-              </div>
-              <div class="rounded-2xl px-3.5 py-2.5" style="background-color: var(--bg-tile-elevated);">
-                <div class="text-[11px]" style="color: var(--text-secondary);">Stealer Log Hits</div>
-                <div id="statStealerCount" class="text-lg font-extrabold font-mono-code" style="color: var(--error);">0</div>
-              </div>
             </div>
           </div>
 
-          <!-- TOP-RIGHT BENTO TILE: Priority Core Accounts Quick-Lock -->
-          <div class="bento-tile p-5 sm:p-6 flex flex-col justify-between gap-4">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="material-symbols-outlined filled text-[20px]" style="color: var(--primary);">bolt</span>
-                  <h3 class="text-base font-bold">Priority Core Accounts Quick-Lock</h3>
-                </div>
-                <p class="text-xs mt-1" style="color: var(--text-secondary);">
-                  Secure these 5 core identity accounts first so attackers cannot intercept password-reset emails.
-                </p>
-              </div>
-              <span id="coreFixedBadge" class="text-xs font-mono-code font-semibold px-2.5 py-1 rounded-full shrink-0" style="background-color: var(--bg-tile-elevated); color: var(--text-secondary);">0/5</span>
+          <!-- Right Tile: Priority Core Accounts Quick-Lock -->
+          <div class="bento-tile">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <h3 style="font-size:0.98rem;">Step 1: Secure Main Accounts First</h3>
+              <span style="font-size:0.75rem;color:var(--text-muted);">High-priority targets</span>
             </div>
-
-            <div id="coreAccountsList" class="space-y-2"></div>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Lock down your main email and social accounts before resetting smaller sites.</p>
+            <div class="core-grid" id="coreAccountsGrid"></div>
           </div>
         </div>
 
-        <!-- BOTTOM FULL-WIDTH BENTO TILE: Searchable & Filterable Breach Matrix + Focus Mode -->
-        <div class="bento-tile p-5 sm:p-6 space-y-5">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Bottom Tile: Searchable Breach Matrix & Focus Mode -->
+        <div class="bento-tile">
+          <div class="matrix-toolbar">
             <div>
-              <h3 id="matrixHeading" class="text-base sm:text-lg font-bold">Discovered Exposures Matrix (0)</h3>
-              <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
-                Every discovered exposure is paired with its direct password reset page.
-              </p>
+              <h3 style="font-size:1rem;" id="matrixTitle">Step 2: Discovered Exposures (0)</h3>
+              <p style="font-size:0.8rem;color:var(--text-muted);">Clicking "Fix Now" opens that site's password reset page and marks it green.</p>
             </div>
-
-            <!-- Focus Mode (1-at-a-Time) Toggle -->
-            <div class="flex items-center gap-3 self-start lg:self-center px-3.5 py-2 rounded-2xl border" style="background-color: var(--bg-tile-elevated); border-color: var(--border-subtle);">
-              <span class="material-symbols-outlined text-[19px]" style="color: var(--primary);">center_focus_strong</span>
-              <div class="text-xs">
-                <div class="font-bold">Focus Mode (1-at-a-Time)</div>
-                <div style="color: var(--text-muted);">Step-by-step guided walkthrough</div>
-              </div>
-              <button type="button" id="focusModeSwitch" onclick="toggleFocusMode()" class="switch-track" role="switch" aria-checked="false" aria-label="Toggle Focus Mode">
-                <span class="switch-thumb"></span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button class="btn-pill" id="focusModeBtn" onclick="toggleFocusMode()">
+                <span class="material-symbols-outlined">center_focus_strong</span>
+                Focus Mode (1-at-a-Time)
               </button>
             </div>
           </div>
 
-          <!-- Filter Pills & Search Row (Hidden when Focus Mode is ON) -->
-          <div id="matrixControlsBar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-2" id="matrixFilterPills">
-              <button type="button" class="filter-chip active" data-filter="all" onclick="setMatrixFilter('all')">All (<span id="fCntAll">0</span>)</button>
-              <button type="button" class="filter-chip" data-filter="needs_fix" onclick="setMatrixFilter('needs_fix')">Needs Fix (<span id="fCntNeedsFix">0</span>)</button>
-              <button type="button" class="filter-chip" data-filter="opened" onclick="setMatrixFilter('opened')">Opened ✓ (<span id="fCntOpened">0</span>)</button>
-              <button type="button" class="filter-chip" data-filter="stealer" onclick="setMatrixFilter('stealer')">Stealer Logs (<span id="fCntStealer">0</span>)</button>
+          <div class="matrix-toolbar" id="filterToolbar">
+            <div class="filter-pills">
+              <button class="filter-pill active" onclick="setFilter('all', this)">All</button>
+              <button class="filter-pill" onclick="setFilter('pending', this)">Needs Fix</button>
+              <button class="filter-pill" onclick="setFilter('done', this)">Opened ✓</button>
+              <button class="filter-pill" onclick="setFilter('stealer', this)">Stealer Logs</button>
             </div>
-
-            <div class="relative sm:w-64">
-              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] pointer-events-none" style="color: var(--text-muted);">search</span>
-              <input type="text" id="matrixSearchInput" oninput="renderBreachMatrix()" placeholder="Search found sites..." class="cockpit-input h-[38px] text-xs pl-9" />
+            <div class="input-wrap" style="max-width:250px;min-width:180px;">
+              <span class="material-symbols-outlined">filter_list</span>
+              <input type="text" id="siteFilterInput" placeholder="Filter sites..." oninput="renderBreachMatrix()" style="padding:8px 12px 8px 38px;font-size:0.82rem;" />
             </div>
           </div>
 
-          <!-- Zero Breaches Celebration Card -->
-          <div id="zeroExposuresCard" class="hidden rounded-[22px] p-7 text-center space-y-2" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">
-            <span class="material-symbols-outlined filled text-[36px]">verified</span>
-            <h4 class="text-base sm:text-lg font-extrabold">Zero Public Exposures Found Across All 3 Engines</h4>
-            <p class="text-xs sm:text-sm max-w-xl mx-auto opacity-95">
-              This email did not appear in XposedOrNot, Hudson Rock stealer logs, or LeakCheck Public. Use the Priority Core Accounts tile above to keep your main logins protected with unique passwords and 2FA.
-            </p>
-          </div>
-
-          <!-- VIEW A: Standard Bento Cards Grid -->
-          <div id="matrixGridView" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-
-          <!-- VIEW B: Guided Focus Mode (1-at-a-Time Wizard) -->
-          <div id="focusModeView" class="hidden"></div>
+          <div id="breachMatrix"></div>
         </div>
-
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- MODE 2: PASSWORD STRENGTH & LEAK CHECK (HIBP K-ANONYMITY)           -->
-    <!-- =================================================================== -->
-    <section id="passwordTab" class="hidden space-y-5">
-      <div class="bento-tile p-5 sm:p-7 space-y-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold">Check If a Password Has Been Leaked (Zero-Knowledge)</h2>
-          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
-            Your browser hashes your password locally with <strong>SHA-1</strong> and sends only the <strong>first 5 characters</strong> of the hash to Have I Been Pwned. Your actual password never leaves your device.
-          </p>
-        </div>
-
-        <form onsubmit="handlePasswordCheck(event)" class="flex flex-col sm:flex-row gap-3">
-          <div class="relative flex-1 flex items-center">
-            <span class="material-symbols-outlined absolute left-3.5 text-[20px] pointer-events-none" style="color: var(--text-muted);">key</span>
-            <input type="password" id="singlePasswordInput" required placeholder="Type a password to test..." class="cockpit-input pr-20" />
-            <button type="button" onclick="togglePasswordVisibility()" id="togglePwdBtn" class="absolute right-3 px-3 py-1 rounded-full text-xs font-semibold cursor-pointer" style="background-color: var(--bg-tile-highest); color: var(--text-primary);">
-              Show
-            </button>
+    <!-- TAB 2: Password Leak Check (k-Anonymity) -->
+    <section id="passwordTab" class="panel">
+      <div class="card">
+        <h2>Check If a Password Has Been Leaked (Zero-Knowledge)</h2>
+        <p class="card-sub">Your browser hashes your password locally with SHA-1 and sends only the first 5 characters to Have I Been Pwned. Your actual password never leaves your device.</p>
+        <div class="input-row">
+          <div class="input-wrap">
+            <span class="material-symbols-outlined">key</span>
+            <input type="password" id="passwordInput" placeholder="Enter a password to check..." onkeydown="if(event.key==='Enter') checkPasswordLeak()" />
+            <button type="button" class="toggle-vis" onclick="togglePasswordVisibility()">Show</button>
           </div>
-          <button type="submit" id="checkPwdBtn" class="m3-btn-primary h-[48px] px-7 shrink-0">
-            <span class="material-symbols-outlined text-[20px]">fact_check</span>
-            <span>Check Password</span>
+          <button class="btn-pill btn-primary" onclick="checkPasswordLeak()">
+            <span class="material-symbols-outlined">verified_user</span>
+            Check Password
           </button>
-        </form>
-
-        <div id="singlePasswordResult" class="hidden rounded-[20px] p-4 sm:p-5"></div>
+        </div>
+        <div class="loader-bar" id="pwLoader"></div>
+        <div id="pwResultBox" class="alert-box"></div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- MODE 3: VAULT CSV AUDIT (LOCAL BROWSER / BITWARDEN EXPORT)          -->
-    <!-- =================================================================== -->
-    <section id="csvTab" class="hidden space-y-5">
-      <div class="bento-tile p-5 sm:p-7 space-y-5">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold">Audit Your Exported Browser or Password Manager CSV</h2>
-          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
-            Export saved passwords from Brave (<code class="font-mono-code px-1.5 py-0.5 rounded" style="background-color: var(--bg-tile-highest);">brave://password-manager/settings</code>), Chrome, Bitwarden, or 1Password. Everything runs locally—<strong>delete the CSV file from your Downloads folder afterward!</strong>
-          </p>
+    <!-- TAB 3: Vault CSV Audit -->
+    <section id="csvTab" class="panel">
+      <div class="card">
+        <h2>Local Browser Password CSV Audit</h2>
+        <p class="card-sub">Upload a CSV exported from Brave, Chrome, or Bitwarden (<code>name, url, username, password</code>). Everything is audited in local memory—nothing is uploaded.</p>
+        <div class="input-row">
+          <input type="file" id="csvFileInput" accept=".csv" onchange="auditCsvFile(event)" style="padding:10px;border-radius:12px;border:1px dashed var(--border);background:var(--surface-2);color:var(--text);width:100%;" />
         </div>
-
-        <label class="flex flex-col items-center justify-center rounded-[22px] border-2 border-dashed p-8 text-center cursor-pointer transition hover:opacity-90" style="border-color: var(--border-strong); background-color: var(--bg-tile-elevated);">
-          <div class="w-12 h-12 rounded-full flex items-center justify-center mb-3" style="background-color: var(--primary-tonal); color: var(--primary);">
-            <span class="material-symbols-outlined text-[26px]">cloud_upload</span>
-          </div>
-          <span class="text-sm sm:text-base font-bold">Select your Passwords .CSV file</span>
-          <span class="text-xs mt-1" style="color: var(--text-secondary);">
-            Checks for leaked passwords, duplicate reuse across websites, and short passwords (&lt;10 chars)
-          </span>
-          <input type="file" accept=".csv" class="hidden" onchange="handleCsvUpload(event)" />
-        </label>
-
-        <div id="csvProgressBox" class="hidden space-y-2">
-          <div class="flex justify-between text-xs font-medium">
-            <span id="csvStatusText">Auditing passwords locally...</span>
-            <span id="csvPercentText">0%</span>
-          </div>
-          <div class="linear-loader"><div id="csvProgressBar" class="h-full transition-all duration-200 rounded-full" style="width: 0%; background-color: var(--primary);"></div></div>
-        </div>
-
-        <div id="csvResultsArea" class="hidden space-y-4">
-          <div id="csvSummaryStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-          <div id="csvListGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-        </div>
+        <div class="loader-bar" id="csvLoader"></div>
+        <div id="csvStatus" style="margin-top:12px;font-size:0.85rem;color:var(--text-muted);"></div>
+        <div id="csvResultsWrap" style="overflow-x:auto;"></div>
       </div>
     </section>
 
-  </main>
-
-  <!-- Clean Footer -->
-  <footer class="border-t py-6 mt-10" style="border-color: var(--border-subtle); background-color: var(--bg-tile);">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-2 text-xs" style="color: var(--text-secondary);">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-semibold" style="color: var(--text-primary);">
-        <span>BreachLens — 100% Free, Client-Side &amp; Zero-Knowledge</span>
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--primary);">
-            Google Security Checkup ↗
-          </a>
-          <a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener noreferrer" class="underline" style="color: var(--primary);">
-            Sign Out Other Google Devices ↗
-          </a>
-        </div>
-      </div>
-      <p class="leading-relaxed">
-        Privacy Guarantee: BreachLens runs entirely in your browser with zero backend servers and zero analytics tracking. Your local "Opened" markers and theme choice are saved only inside your browser's <code class="font-mono-code">localStorage</code>.
-      </p>
-    </div>
-  </footer>
+    <footer>
+      BreachLens • Client-side OSINT &amp; Credential Containment Tool • Runs 100% locally in your browser.
+    </footer>
+  </div>
 
   <script>
-    // =========================================================================
-    // 1. THEME MANAGEMENT (LIGHT / DARK)
-    // =========================================================================
-    const THEME_KEY = "breachlens_bento_theme";
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      const icon = document.getElementById("themeIcon");
-      if (icon) icon.textContent = theme === "dark" ? "light_mode" : "dark_mode";
-      localStorage.setItem(THEME_KEY, theme);
-    }
-
-    function toggleTheme() {
-      const curr = document.documentElement.getAttribute("data-theme") || "dark";
-      applyTheme(curr === "dark" ? "light" : "dark");
-    }
-
-    (function initTheme() {
-      const saved = localStorage.getItem(THEME_KEY);
-      if (saved === "light" || saved === "dark") {
-        applyTheme(saved);
-      } else {
-        applyTheme("dark");
-      }
-    })();
-
-    // =========================================================================
-    // 2. 55+ DIRECT PASSWORD-RESET URL DICTIONARY & STATE
-    // =========================================================================
     const PASSWORD_URLS = {
       "google.com": "https://myaccount.google.com/signinoptions/password",
       "gmail.com": "https://myaccount.google.com/signinoptions/password",
-      "youtube.com": "https://myaccount.google.com/signinoptions/password",
       "instagram.com": "https://www.instagram.com/accounts/password/change/",
       "facebook.com": "https://www.facebook.com/settings?tab=security&section=password&view",
       "discord.com": "https://discord.com/channels/@me",
@@ -779,10 +857,7 @@
       "steam": "https://store.steampowered.com/account/",
       "microsoft.com": "https://account.live.com/password/Change",
       "outlook.com": "https://account.live.com/password/Change",
-      "hotmail.com": "https://account.live.com/password/Change",
-      "live.com": "https://account.live.com/password/Change",
       "apple.com": "https://iforgot.apple.com/",
-      "icloud.com": "https://iforgot.apple.com/",
       "amazon.in": "https://www.amazon.in/gp/css/account/info/view.html",
       "amazon.com": "https://www.amazon.com/gp/css/account/info/view.html",
       "spotify.com": "https://www.spotify.com/account/change-password/",
@@ -793,874 +868,585 @@
       "reddit.com": "https://www.reddit.com/settings/account",
       "snapchat.com": "https://accounts.snapchat.com/accounts/password_reset_request",
       "twitch.tv": "https://www.twitch.tv/settings/security",
-      "epicgames.com": "https://www.epicgames.com/account/password",
-      "ea.com": "https://myaccount.ea.com/cp-ui/security/index",
-      "ubisoft.com": "https://account.ubisoft.com/security-settings",
-      "riotgames.com": "https://account.riotgames.com/",
-      "roblox.com": "https://www.roblox.com/my/account#!/security",
-      "paypal.com": "https://www.paypal.com/myaccount/security/",
-      "yahoo.com": "https://login.yahoo.com/account/security",
-      "pinterest.com": "https://www.pinterest.com/settings/security/",
-      "tiktok.com": "https://www.tiktok.com/setting",
-      "zoom.us": "https://zoom.us/profile",
-      "slack.com": "https://slack.com/account/settings",
-      "notion.so": "https://www.notion.so/my-account",
-      "figma.com": "https://www.figma.com/settings",
-      "vercel.com": "https://vercel.com/account/security",
-      "netlify.com": "https://app.netlify.com/user/settings",
-      "cloudflare.com": "https://dash.cloudflare.com/profile/authentication",
-      "digitalocean.com": "https://cloud.digitalocean.com/account/security",
-      "heroku.com": "https://dashboard.heroku.com/account",
-      "npmjs.com": "https://www.npmjs.com/settings/profile",
-      "gitlab.com": "https://gitlab.com/-/user_settings/password/edit",
-      "bitbucket.org": "https://bitbucket.org/account/settings/security/",
-      "wordpress.com": "https://wordpress.com/me/security",
-      "shopify.com": "https://accounts.shopify.com/security",
-      "uber.com": "https://myprivacy.uber.com/",
-      "airbnb.com": "https://www.airbnb.com/account-settings/login-and-security",
-      "flipkart.com": "https://www.flipkart.com/account/",
-      "zomato.com": "https://www.zomato.com/",
-      "swiggy.com": "https://www.swiggy.com/",
-      "paytm.com": "https://paytm.com/",
-      "zerodha.com": "https://kite.zerodha.com/forgot"
+      "aptoide.com": "https://en.aptoide.com/",
+      "mathway.com": "https://www.mathway.com/"
     };
 
     const CORE_ACCOUNTS = [
-      { name: "Google / Gmail", domain: "google.com", icon: "mail" },
-      { name: "Instagram", domain: "instagram.com", icon: "photo_camera" },
-      { name: "Discord", domain: "discord.com", icon: "forum" },
-      { name: "LinkedIn", domain: "linkedin.com", icon: "work" },
-      { name: "Microsoft", domain: "microsoft.com", icon: "window" }
+      { name: "Google / Gmail", domain: "google.com" },
+      { name: "Instagram", domain: "instagram.com" },
+      { name: "Discord", domain: "discord.com" },
+      { name: "LinkedIn", domain: "linkedin.com" },
+      { name: "Microsoft", domain: "microsoft.com" }
     ];
 
-    const FIXED_KEY = "breachlens_bento_fixed";
-    let fixedSites = new Set(JSON.parse(localStorage.getItem(FIXED_KEY) || "[]"));
-    let discoveredExposures = [];
-    let matrixFilter = "all";
-    let focusModeEnabled = false;
+    let fixedSet = new Set(JSON.parse(localStorage.getItem("breachlens_fixed_v2") || "[]"));
+    let currentExposures = [];
+    let currentFilter = "all";
+    let focusMode = false;
     let focusIndex = 0;
 
-    function getPasswordResetUrl(siteName, domain = "") {
-      const cleanDomain = (domain || siteName || "")
-        .toLowerCase()
-        .replace(/^https?:\/\//, "")
-        .replace(/^www\./, "")
-        .split("/")[0]
-        .split("?")[0]
-        .trim();
+    function updateResetCounter() {
+      document.getElementById("resetCount").textContent = `Reset (${fixedSet.size})`;
+    }
+    updateResetCounter();
 
-      if (PASSWORD_URLS[cleanDomain]) return PASSWORD_URLS[cleanDomain];
-
-      for (const [key, url] of Object.entries(PASSWORD_URLS)) {
-        const base = key.replace(/\.(com|in|tv|us|so|io|org|net)$/, "");
-        if (base.length >= 4 && cleanDomain.includes(base)) {
-          return url;
-        }
-      }
-
-      if (cleanDomain.includes(".")) {
-        return `https://${cleanDomain}/forgot-password`;
-      }
-      return `https://www.google.com/search?q=${encodeURIComponent(siteName + " change password")}`;
+    function saveFixed() {
+      localStorage.setItem("breachlens_fixed_v2", JSON.stringify([...fixedSet]));
+      updateResetCounter();
+      updateProgressRing();
     }
 
-    function escapeHtml(str) {
-      if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+    function resetProgress() {
+      fixedSet.clear();
+      saveFixed();
+      renderCoreAccounts();
+      renderBreachMatrix();
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      document.getElementById("toastMsg").textContent = msg;
-      toast.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
-    }
-
-    // =========================================================================
-    // 3. UI CONTROLS (TABS, DISCLAIMER, FOCUS MODE, PROGRESS TRACKING)
-    // =========================================================================
-    function switchTab(tabId) {
-      ["emailTab", "passwordTab", "csvTab"].forEach(id => {
-        const active = id === tabId;
-        document.getElementById(id).classList.toggle("hidden", !active);
-        document.getElementById("tab-" + id).classList.toggle("active", active);
-      });
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("themeIcon").textContent = next === "dark" ? "light_mode" : "dark_mode";
     }
 
     function toggleDisclaimer() {
       const body = document.getElementById("disclaimerBody");
-      const btn = document.getElementById("disclaimerToggleBtn");
+      const label = document.getElementById("disclaimerToggleText");
       const hidden = body.classList.toggle("hidden");
-      btn.textContent = hidden ? "Show" : "Hide";
+      label.textContent = hidden ? "Show details" : "Hide details";
     }
 
-    function markSiteFixed(siteKey, autoAdvanceFocus = false) {
-      const norm = String(siteKey).toLowerCase().trim();
-      fixedSites.add(norm);
-      localStorage.setItem(FIXED_KEY, JSON.stringify([...fixedSites]));
-      document.getElementById("fixedCountBadge").textContent = fixedSites.size;
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+    }
 
-      refreshCockpitUI();
-      showToast("Opened password page in new tab — marked Opened ✓");
+    function getPasswordResetUrl(siteName, domain = "") {
+      const clean = (domain || siteName || "")
+        .toLowerCase()
+        .replace(/^https?:\/\//, "")
+        .replace(/^www\./, "")
+        .split("/")[0]
+        .trim();
 
-      if (autoAdvanceFocus && focusModeEnabled) {
-        setTimeout(() => {
-          renderFocusMode();
-        }, 350);
+      if (PASSWORD_URLS[clean]) return PASSWORD_URLS[clean];
+      for (const [k, url] of Object.entries(PASSWORD_URLS)) {
+        if (clean.includes(k.replace(".com", ""))) return url;
       }
+      if (clean.includes(".")) return `https://${clean}/forgot-password`;
+      return `https://www.google.com/search?q=${encodeURIComponent(siteName + " change password")}`;
     }
 
-    function resetFixedProgress() {
-      fixedSites.clear();
-      localStorage.removeItem(FIXED_KEY);
-      document.getElementById("fixedCountBadge").textContent = "0";
-      focusIndex = 0;
-      refreshCockpitUI();
-      showToast("Cleared all Opened markers.");
-    }
-
-    function toggleFocusMode() {
-      focusModeEnabled = !focusModeEnabled;
-      const sw = document.getElementById("focusModeSwitch");
-      sw.classList.toggle("on", focusModeEnabled);
-      sw.setAttribute("aria-checked", String(focusModeEnabled));
-      focusIndex = 0;
+    function markFixed(key) {
+      fixedSet.add(key);
+      saveFixed();
+      renderCoreAccounts();
+      if (focusMode) {
+        focusIndex = Math.min(focusIndex + 1, Math.max(0, currentExposures.length - 1));
+      }
       renderBreachMatrix();
     }
 
-    function setMatrixFilter(filter) {
-      matrixFilter = filter;
-      document.querySelectorAll("#matrixFilterPills .filter-chip").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.filter === filter);
-      });
-      renderBreachMatrix();
+    function renderCoreAccounts() {
+      const grid = document.getElementById("coreAccountsGrid");
+      if (!grid) return;
+      grid.innerHTML = CORE_ACCOUNTS.map(acc => {
+        const done = fixedSet.has(acc.domain);
+        const url = getPasswordResetUrl(acc.name, acc.domain);
+        return `
+          <a href="${url}" target="_blank" rel="noopener noreferrer"
+             class="btn-pill ${done ? "btn-done" : "btn-primary"}"
+             onclick="markFixed('${acc.domain}')">
+            <span class="material-symbols-outlined">${done ? "check_circle" : "open_in_new"}</span>
+            ${done ? `${acc.name} ✓` : acc.name}
+          </a>
+        `;
+      }).join("");
     }
 
-    // =========================================================================
-    // 4. BENTO COCKPIT RENDERING (RING GAUGE, CORE TILE, MATRIX & FOCUS MODE)
-    // =========================================================================
-    function refreshCockpitUI() {
-      updateContainmentRing();
-      renderCoreAccountsTile();
-      renderBreachMatrix();
-    }
-
-    function updateContainmentRing() {
-      // Combine core accounts + unique discovered exposures for total containment score
-      const allKeys = new Set(CORE_ACCOUNTS.map(c => c.domain));
-      discoveredExposures.forEach(item => {
-        allKeys.add((item.domain || item.name).toLowerCase().trim());
-      });
-
-      const totalTargets = allKeys.size;
-      let fixedTargets = 0;
-      allKeys.forEach(k => {
-        if (fixedSites.has(k)) fixedTargets++;
-      });
-
-      const pct = totalTargets > 0 ? Math.round((fixedTargets / totalTargets) * 100) : 0;
-      const circumference = 289.03; // 2 * pi * 46
+    function updateProgressRing() {
+      const total = currentExposures.length;
+      const doneCount = currentExposures.filter(e => fixedSet.has(e.key)).length;
+      const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+      const circumference = 263.89;
       const offset = circumference - (pct / 100) * circumference;
 
-      const circle = document.getElementById("containmentRingCircle");
-      const pill = document.getElementById("postureStatusPill");
+      const ring = document.getElementById("progressRing");
+      if (ring) {
+        ring.style.strokeDashoffset = offset;
+        ring.style.stroke = pct === 100 && total > 0 ? "var(--success)" : "var(--primary)";
+      }
 
-      circle.style.strokeDashoffset = offset;
-      document.getElementById("ringPercentText").textContent = `${pct}%`;
-      document.getElementById("ringFractionHeadline").textContent = `${fixedTargets} of ${totalTargets} fixed`;
-
-      if (pct === 100 && totalTargets > 0) {
-        circle.style.stroke = "var(--tertiary)";
-        pill.textContent = "All Secured";
-        pill.style.backgroundColor = "var(--tertiary-container)";
-        pill.style.color = "var(--on-tertiary-container)";
-      } else if (pct > 0) {
-        circle.style.stroke = "var(--primary)";
-        pill.textContent = "In Progress";
-        pill.style.backgroundColor = "var(--primary-tonal)";
-        pill.style.color = "var(--primary)";
+      document.getElementById("ringHeadline").textContent = `${doneCount} of ${total} Accounts Opened`;
+      const statusLabel = document.getElementById("ringStatusLabel");
+      if (total === 0) {
+        statusLabel.textContent = "Clean Scan";
+        statusLabel.style.color = "var(--success)";
+      } else if (doneCount === total) {
+        statusLabel.textContent = "All Secured ✓";
+        statusLabel.style.color = "var(--success)";
+      } else if (doneCount > 0) {
+        statusLabel.textContent = `In Progress (${pct}%)`;
+        statusLabel.style.color = "var(--warning)";
       } else {
-        circle.style.stroke = "var(--error)";
-        pill.textContent = "Needs Action";
-        pill.style.backgroundColor = "var(--error-container)";
-        pill.style.color = "var(--on-error-container)";
+        statusLabel.textContent = "Needs Action";
+        statusLabel.style.color = "var(--danger)";
       }
-
-      const stealerHits = discoveredExposures.filter(e => e.sources.includes("Stealer Log")).length;
-      document.getElementById("statBreachCount").textContent = discoveredExposures.length;
-      document.getElementById("statStealerCount").textContent = stealerHits;
     }
 
-    function renderCoreAccountsTile() {
-      const list = document.getElementById("coreAccountsList");
-      let coreDone = 0;
-
-      list.innerHTML = CORE_ACCOUNTS.map(acc => {
-        const isDone = fixedSites.has(acc.domain);
-        if (isDone) coreDone++;
-        const url = getPasswordResetUrl(acc.name, acc.domain);
-
-        return `
-          <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border" style="background-color: var(--bg-tile-elevated); border-color: ${isDone ? 'var(--tertiary)' : 'var(--border-subtle)'};">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="material-symbols-outlined text-[18px] shrink-0" style="color: ${isDone ? 'var(--tertiary)' : 'var(--primary)'};">${acc.icon}</span>
-              <span class="text-xs sm:text-sm font-semibold truncate">${escapeHtml(acc.name)}</span>
-            </div>
-            <a href="${escapeHtml(url)}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="fix-pill ${isDone ? 'done' : ''}"
-               onclick="markSiteFixed('${escapeHtml(acc.domain)}')">
-              <span>${isDone ? 'Opened ✓' : 'Fix Now ↗'}</span>
-            </a>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("coreFixedBadge").textContent = `${coreDone}/${CORE_ACCOUNTS.length}`;
-    }
-
-    function renderBreachMatrix() {
-      const heading = document.getElementById("matrixHeading");
-      const controlsBar = document.getElementById("matrixControlsBar");
-      const zeroCard = document.getElementById("zeroExposuresCard");
-      const gridView = document.getElementById("matrixGridView");
-      const focusView = document.getElementById("focusModeView");
-
-      heading.textContent = `Discovered Exposures Matrix (${discoveredExposures.length})`;
-
-      if (discoveredExposures.length === 0) {
-        controlsBar.classList.add("hidden");
-        gridView.classList.add("hidden");
-        focusView.classList.add("hidden");
-        zeroCard.classList.remove("hidden");
-        return;
-      }
-
-      zeroCard.classList.add("hidden");
-
-      // Update filter counts
-      let openedCnt = 0;
-      let stealerCnt = 0;
-      discoveredExposures.forEach(item => {
-        const key = (item.domain || item.name).toLowerCase().trim();
-        if (fixedSites.has(key)) openedCnt++;
-        if (item.sources.includes("Stealer Log")) stealerCnt++;
-      });
-
-      document.getElementById("fCntAll").textContent = discoveredExposures.length;
-      document.getElementById("fCntNeedsFix").textContent = discoveredExposures.length - openedCnt;
-      document.getElementById("fCntOpened").textContent = openedCnt;
-      document.getElementById("fCntStealer").textContent = stealerCnt;
-
-      // Switch between Grid View and Focus Mode
-      if (focusModeEnabled) {
-        controlsBar.classList.add("hidden");
-        gridView.classList.add("hidden");
-        focusView.classList.remove("hidden");
-        renderFocusMode();
-        return;
-      }
-
-      controlsBar.classList.remove("hidden");
-      focusView.classList.add("hidden");
-      gridView.classList.remove("hidden");
-
-      const searchQ = (document.getElementById("matrixSearchInput")?.value || "").toLowerCase().trim();
-
-      const filtered = discoveredExposures.filter(item => {
-        const key = (item.domain || item.name).toLowerCase().trim();
-        const isDone = fixedSites.has(key);
-
-        if (matrixFilter === "needs_fix" && isDone) return false;
-        if (matrixFilter === "opened" && !isDone) return false;
-        if (matrixFilter === "stealer" && !item.sources.includes("Stealer Log")) return false;
-
-        if (searchQ) {
-          const hay = `${item.name} ${item.domain} ${item.sources.join(" ")} ${item.dataTypes.join(" ")}`.toLowerCase();
-          if (!hay.includes(searchQ)) return false;
-        }
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        gridView.innerHTML = `
-          <div class="col-span-full rounded-2xl p-6 text-center text-xs sm:text-sm" style="background-color: var(--bg-tile-elevated); color: var(--text-secondary);">
-            No exposures match the selected filter or search term.
-          </div>
-        `;
-        return;
-      }
-
-      gridView.innerHTML = filtered.map(item => {
-        const key = (item.domain || item.name).toLowerCase().trim();
-        const isDone = fixedSites.has(key);
-        const fixUrl = getPasswordResetUrl(item.name, item.domain);
-
-        const badges = item.sources.map(src => {
-          const isSt = src === "Stealer Log";
-          return `<span class="src-badge ${isSt ? 'stealer' : ''}">${escapeHtml(src)}</span>`;
-        }).join("");
-
-        const exposedText = item.dataTypes.length > 0
-          ? item.dataTypes.slice(0, 4).join(", ") + (item.dataTypes.length > 4 ? ` +${item.dataTypes.length - 4}` : "")
-          : "Credentials / account data";
-
-        return `
-          <article class="bento-subcard p-4 flex flex-col justify-between gap-3.5 ${isDone ? 'is-fixed' : ''}">
-            <div class="space-y-2">
-              <div class="flex items-start justify-between gap-2.5">
-                <div class="min-w-0">
-                  <h4 class="text-sm sm:text-base font-bold truncate">${escapeHtml(item.name)}</h4>
-                  <div class="text-[11px] mt-0.5" style="color: var(--text-secondary);">
-                    Date: <span class="font-medium" style="color: var(--text-primary);">${escapeHtml(item.date)}</span>
-                  </div>
-                </div>
-                <a href="${escapeHtml(fixUrl)}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="fix-pill shrink-0 ${isDone ? 'done' : ''}"
-                   onclick="markSiteFixed('${escapeHtml(key)}')">
-                  <span>${isDone ? 'Opened ✓' : 'Fix Now ↗'}</span>
-                </a>
-              </div>
-
-              <div class="flex flex-wrap gap-1.5">${badges}</div>
-            </div>
-
-            <div class="text-[11px] rounded-xl px-3 py-2" style="background-color: var(--bg-tile); color: var(--text-secondary);">
-              <strong style="color: var(--text-primary);">Exposed:</strong> ${escapeHtml(exposedText)}
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function renderFocusMode() {
-      const focusView = document.getElementById("focusModeView");
-      const queue = discoveredExposures.filter(item => {
-        const key = (item.domain || item.name).toLowerCase().trim();
-        return !fixedSites.has(key);
-      });
-
-      if (queue.length === 0) {
-        focusView.innerHTML = `
-          <div class="rounded-[24px] p-8 text-center space-y-3" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">
-            <span class="material-symbols-outlined filled text-[40px]">task_alt</span>
-            <h4 class="text-lg font-extrabold">All Discovered Exposures Handled!</h4>
-            <p class="text-xs sm:text-sm max-w-md mx-auto opacity-95">
-              You have opened the password reset page for every discovered exposure. Switch off Focus Mode to review the full list anytime.
-            </p>
-          </div>
-        `;
-        return;
-      }
-
-      if (focusIndex >= queue.length) focusIndex = 0;
-      if (focusIndex < 0) focusIndex = queue.length - 1;
-
-      const current = queue[focusIndex];
-      const key = (current.domain || current.name).toLowerCase().trim();
-      const fixUrl = getPasswordResetUrl(current.name, current.domain);
-      const totalAll = discoveredExposures.length;
-      const doneAll = totalAll - queue.length;
-      const stepPct = Math.round((doneAll / totalAll) * 100);
-
-      focusView.innerHTML = `
-        <div class="max-w-xl mx-auto rounded-[24px] p-6 sm:p-7 space-y-5 border" style="background-color: var(--bg-tile-elevated); border-color: var(--border-strong);">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs font-mono-code" style="color: var(--text-secondary);">
-              <span>REMAINING ACCOUNT ${focusIndex + 1} OF ${queue.length}</span>
-              <span>${stepPct}% COMPLETE</span>
-            </div>
-            <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--bg-tile-highest);">
-              <div class="h-full transition-all duration-300" style="width: ${stepPct}%; background-color: var(--tertiary);"></div>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="flex flex-wrap gap-1.5">
-              ${current.sources.map(s => `<span class="src-badge ${s === 'Stealer Log' ? 'stealer' : ''}">${escapeHtml(s)}</span>`).join("")}
-            </div>
-            <h4 class="text-xl sm:text-2xl font-extrabold">${escapeHtml(current.name)}</h4>
-            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
-              Exposed on <strong>${escapeHtml(current.date)}</strong> • Data: ${escapeHtml(current.dataTypes.join(", ") || "Account credentials")}
-            </p>
-          </div>
-
-          <div class="pt-1">
-            <a href="${escapeHtml(fixUrl)}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="m3-btn-primary w-full h-12 text-sm sm:text-base"
-               onclick="markSiteFixed('${escapeHtml(key)}', true)">
-              <span>Open ${escapeHtml(current.name)} &amp; Change Password ↗</span>
-            </a>
-          </div>
-
-          <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border-subtle);">
-            <button type="button" onclick="stepFocus(-1)" class="m3-btn-outlined">
-              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
-              <span>Previous</span>
-            </button>
-            <button type="button" onclick="stepFocus(1)" class="m3-btn-outlined">
-              <span>Skip for Now</span>
-              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function stepFocus(delta) {
-      focusIndex += delta;
-      renderFocusMode();
-    }
-
-    // =========================================================================
-    // 5. PARALLEL 3-ENGINE SCANNER (XPOSEDORNOT + HUDSON ROCK + LEAKCHECK)
-    // =========================================================================
-    async function fetchJsonWithTimeout(url, timeoutMs = 8500) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
+    async function fetchJsonTimeout(url, ms = 8000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
       try {
-        const res = await fetch(url, { signal: controller.signal });
+        const r = await fetch(url, { signal: ctrl.signal });
         clearTimeout(timer);
-        if (!res.ok) return { ok: false, data: null };
-        const data = await res.json();
-        return { ok: true, data };
+        if (!r.ok) return null;
+        return await r.json();
       } catch {
         clearTimeout(timer);
-        return { ok: false, data: null };
+        return null;
       }
     }
 
-    async function handleEmailScan(e) {
-      e.preventDefault();
-      const email = document.getElementById("emailInput").value.trim().toLowerCase();
-      if (!email) return;
+    async function runEmailScan() {
+      const raw = document.getElementById("emailInput").value.trim().toLowerCase();
+      if (!raw || !raw.includes("@")) {
+        alert("Please enter a valid email address.");
+        return;
+      }
 
-      const scanBtn = document.getElementById("scanBtn");
-      const loading = document.getElementById("emailLoading");
-      const cockpit = document.getElementById("cockpitWrapper");
+      const loader = document.getElementById("scanLoader");
+      loader.classList.add("active");
+      const enc = encodeURIComponent(raw);
 
-      scanBtn.disabled = true;
-      loading.classList.remove("hidden");
-      cockpit.classList.add("hidden");
-
-      const encoded = encodeURIComponent(email);
-
-      const [xonAnalytics, xonBasic, hudsonRes, leakCheckRes] = await Promise.all([
-        fetchJsonWithTimeout(`https://api.xposedornot.com/v1/breach-analytics?email=${encoded}`),
-        fetchJsonWithTimeout(`https://api.xposedornot.com/v1/check-email/${encoded}`),
-        fetchJsonWithTimeout(`https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-email?email=${encoded}`),
-        fetchJsonWithTimeout(`https://leakcheck.io/api/public?check=${encoded}`)
+      const [xonA, xonB, hudson, leakCheck] = await Promise.all([
+        fetchJsonTimeout(`https://api.xposedornot.com/v1/breach-analytics?email=${enc}`),
+        fetchJsonTimeout(`https://api.xposedornot.com/v1/check-email/${enc}`),
+        fetchJsonTimeout(`https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-email?email=${enc}`),
+        fetchJsonTimeout(`https://leakcheck.io/api/public?check=${enc}`)
       ]);
 
-      const merged = new Map();
-      let stealerDetected = false;
-      const stealerNotes = [];
+      loader.classList.remove("active");
 
-      function addExposure(rawName, domain = "", date = "", dataTypes = [], source = "") {
-        if (!rawName) return;
-        const cleanName = String(rawName).trim();
-        const key = cleanName.toLowerCase().replace(/^www\./, "").replace(/[^a-z0-9]/g, "");
+      const map = new Map();
+      let stealerHits = 0;
+
+      function upsert(name, domain = "", date = "", dataTypes = [], source = "", isStealer = false) {
+        if (!name) return;
+        const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
         if (!key) return;
-
-        if (merged.has(key)) {
-          const item = merged.get(key);
+        if (map.has(key)) {
+          const item = map.get(key);
           if (source && !item.sources.includes(source)) item.sources.push(source);
           if (!item.domain && domain) item.domain = domain;
-          if ((!item.date || item.date === "Unknown date") && date) item.date = date;
-          dataTypes.forEach(dt => {
-            if (dt && !item.dataTypes.includes(dt)) item.dataTypes.push(dt);
-          });
+          if (!item.date && date) item.date = date;
+          if (isStealer) item.isStealer = true;
+          dataTypes.forEach(t => { if (t && !item.dataTypes.includes(t)) item.dataTypes.push(t); });
         } else {
-          merged.set(key, {
-            name: cleanName,
-            domain: domain || (cleanName.includes(".") ? cleanName : ""),
+          map.set(key, {
+            key,
+            name,
+            domain: domain || "",
             date: date || "Unknown date",
             dataTypes: [...dataTypes],
-            sources: source ? [source] : []
+            sources: source ? [source] : [],
+            isStealer
           });
         }
       }
 
-      // 1. XposedOrNot Detailed Analytics
-      const details = xonAnalytics.data?.ExposedBreaches?.breaches_details;
-      if (Array.isArray(details)) {
-        details.forEach(b => {
-          const types = typeof b.xposed_data === "string"
-            ? b.xposed_data.split(";").map(s => s.trim()).filter(Boolean)
-            : [];
-          addExposure(b.breach, b.domain, b.xposed_date, types, "XposedOrNot");
-        });
+      const details = xonA?.ExposedBreaches?.breaches_details || [];
+      details.forEach(b => {
+        const types = typeof b.xposed_data === "string" ? b.xposed_data.split(";").map(s => s.trim()).filter(Boolean) : [];
+        upsert(b.breach, b.domain, b.xposed_date, types, "XposedOrNot", false);
+      });
+
+      const basic = xonB?.breaches?.[0] || [];
+      if (Array.isArray(basic)) {
+        basic.forEach(n => upsert(n, "", "", [], "XposedOrNot", false));
       }
 
-      // 2. XposedOrNot Basic List
-      const basicList = xonBasic.data?.breaches?.[0];
-      if (Array.isArray(basicList)) {
-        basicList.forEach(bName => addExposure(bName, "", "", [], "XposedOrNot"));
-      }
-
-      // 3. Hudson Rock Cavalier Infostealer Logs
-      const stealers = hudsonRes.data?.stealers;
+      const stealers = hudson?.stealers || [];
       if (Array.isArray(stealers) && stealers.length > 0) {
-        stealerDetected = true;
-        stealers.forEach(st => {
-          const dt = st.date_compromised ? st.date_compromised.slice(0, 10) : "Unknown date";
-          const os = st.operating_system || "Windows PC";
-          stealerNotes.push(`Stealer log from ${dt} (${os})`);
-
-          const urls = [
-            ...(Array.isArray(st.top_logins) ? st.top_logins : []),
-            ...(Array.isArray(st.top_passwords) ? st.top_passwords : [])
-          ];
+        stealerHits = stealers.length;
+        stealers.forEach(s => {
+          const urls = s.top_logins || s.top_passwords || [];
           urls.forEach(u => {
-            const host = String(u).replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].trim();
-            if (host && host.includes(".") && !host.includes("*")) {
-              addExposure(host, host, dt, ["Saved Browser Login / Session Cookie"], "Stealer Log");
+            const host = String(u).replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+            if (host && host.includes(".")) {
+              upsert(host, host, s.date_compromised || "Recent", ["Saved Browser Login / Cookie"], "Stealer Log", true);
             }
           });
         });
       }
 
-      // 4. LeakCheck Public API
-      if (leakCheckRes.data?.success && Array.isArray(leakCheckRes.data.sources)) {
-        const fields = Array.isArray(leakCheckRes.data.fields) ? leakCheckRes.data.fields : [];
-        leakCheckRes.data.sources.forEach(src => {
+      if (leakCheck?.success && Array.isArray(leakCheck.sources)) {
+        leakCheck.sources.forEach(src => {
           const sName = typeof src === "string" ? src : src.name;
           const sDate = typeof src === "object" ? src.date : "";
-          addExposure(sName, "", sDate, fields, "LeakCheck");
+          upsert(sName, "", sDate, leakCheck.fields || [], "LeakCheck", false);
         });
       }
 
-      discoveredExposures = Array.from(merged.values());
-      focusIndex = 0;
-
-      // Engine Telemetry Bar
-      const statuses = [
-        { name: "XposedOrNot", ok: xonAnalytics.ok || xonBasic.ok },
-        { name: "Hudson Rock", ok: hudsonRes.ok },
-        { name: "LeakCheck Public", ok: leakCheckRes.ok }
-      ];
-      document.getElementById("engineTelemetryBar").innerHTML = `
-        <span style="color: var(--text-secondary);">Scan target: <strong style="color: var(--text-primary);">${escapeHtml(email)}</strong></span>
-        <div class="flex flex-wrap items-center gap-1.5">
-          ${statuses.map(s => `
-            <span class="src-badge" style="${s.ok ? 'background-color: var(--tertiary-container); color: var(--on-tertiary-container);' : ''}">
-              ${s.name}: ${s.ok ? 'OK' : 'Skipped'}
-            </span>
-          `).join("")}
-        </div>
-      `;
-
-      const alertBanner = document.getElementById("stealerAlertBanner");
-      if (stealerDetected) {
-        alertBanner.classList.remove("hidden");
-        document.getElementById("stealerAlertMeta").textContent = stealerNotes.join(" • ");
-      } else {
-        alertBanner.classList.add("hidden");
-      }
-
-      refreshCockpitUI();
-
-      scanBtn.disabled = false;
-      loading.classList.add("hidden");
-      cockpit.classList.remove("hidden");
+      applyScanResults(Array.from(map.values()), stealerHits);
     }
 
     function loadDemoResults() {
-      document.getElementById("emailInput").value = "demo.user@example.com";
-      discoveredExposures = [
-        {
-          name: "discord.com",
-          domain: "discord.com",
-          date: "2024-11-04",
-          dataTypes: ["Saved Browser Login / Session Cookie"],
-          sources: ["Stealer Log"]
-        },
-        {
-          name: "Canva",
-          domain: "canva.com",
-          date: "2019-05-24",
-          dataTypes: ["Email addresses", "Names", "Passwords", "Usernames"],
-          sources: ["XposedOrNot", "LeakCheck"]
-        },
-        {
-          name: "LinkedIn",
-          domain: "linkedin.com",
-          date: "2021-06-22",
-          dataTypes: ["Email addresses", "Phone numbers", "Job titles"],
-          sources: ["XposedOrNot"]
-        },
-        {
-          name: "Dropbox",
-          domain: "dropbox.com",
-          date: "2012-07-01",
-          dataTypes: ["Email addresses", "Passwords"],
-          sources: ["XposedOrNot", "LeakCheck"]
-        },
-        {
-          name: "Adobe",
-          domain: "adobe.com",
-          date: "2013-10-04",
-          dataTypes: ["Email addresses", "Password hints", "Passwords"],
-          sources: ["XposedOrNot"]
-        }
+      const demo = [
+        { key: "cutoutpro", name: "CutoutPro", domain: "cutout.pro", date: "2024", dataTypes: ["Email addresses", "Passwords", "Names", "IP addresses"], sources: ["XposedOrNot", "LeakCheck"], isStealer: false },
+        { key: "discord", name: "Discord (Saved Browser Session)", domain: "discord.com", date: "2025", dataTypes: ["Saved Browser Login / Cookie"], sources: ["Stealer Log"], isStealer: true },
+        { key: "memechat", name: "MemeChat", domain: "memechat.app", date: "2022", dataTypes: ["Email addresses", "Usernames"], sources: ["XposedOrNot"], isStealer: false },
+        { key: "aptoide", name: "Aptoide", domain: "aptoide.com", date: "2020", dataTypes: ["Email addresses", "Passwords", "Names"], sources: ["XposedOrNot"], isStealer: false },
+        { key: "mathway", name: "Mathway", domain: "mathway.com", date: "2020", dataTypes: ["Email addresses", "Passwords", "Names"], sources: ["XposedOrNot"], isStealer: false },
+        { key: "canva", name: "Canva", domain: "canva.com", date: "2019", dataTypes: ["Email addresses", "Names", "Usernames"], sources: ["XposedOrNot"], isStealer: false }
       ];
+      applyScanResults(demo, 1);
+    }
 
-      document.getElementById("engineTelemetryBar").innerHTML = `
-        <span style="color: var(--text-secondary);">Demo Mode: <strong style="color: var(--text-primary);">demo.user@example.com</strong></span>
-        <span class="src-badge" style="background-color: var(--primary-tonal); color: var(--primary);">Multi-Engine Bento Preview</span>
-      `;
-      document.getElementById("stealerAlertBanner").classList.remove("hidden");
-      document.getElementById("stealerAlertMeta").textContent = "Simulated Hudson Rock hit: 1 infostealer entry detected";
-
+    function applyScanResults(list, stealerHits) {
+      currentExposures = list;
       focusIndex = 0;
-      refreshCockpitUI();
-      document.getElementById("cockpitWrapper").classList.remove("hidden");
+      document.getElementById("resultsContainer").style.display = "block";
+      document.getElementById("stealerBanner").style.display = stealerHits > 0 ? "flex" : "none";
+      document.getElementById("breachCountPill").textContent = `${list.length} Exposures`;
+      document.getElementById("stealerCountPill").textContent = `${stealerHits} Stealer Logs`;
+      document.getElementById("matrixTitle").textContent = `Step 2: Discovered Exposures (${list.length})`;
+
+      renderCoreAccounts();
+      updateProgressRing();
+      renderBreachMatrix();
     }
 
-    // =========================================================================
-    // 6. HIBP K-ANONYMITY PASSWORD CHECK
-    // =========================================================================
-    async function sha1Hex(text) {
-      const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+    function setFilter(filterName, btnEl) {
+      currentFilter = filterName;
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderBreachMatrix();
     }
 
-    async function checkPasswordKAnonymity(password) {
-      const hash = await sha1Hex(password);
-      const prefix = hash.slice(0, 5);
-      const suffix = hash.slice(5);
-      const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`);
-      if (!res.ok) throw new Error("HIBP error");
-      const text = await res.text();
-      for (const line of text.split("\n")) {
-        const [sfx, cnt] = line.trim().split(":");
-        if (sfx === suffix) return parseInt(cnt, 10) || 1;
+    function toggleFocusMode() {
+      focusMode = !focusMode;
+      const btn = document.getElementById("focusModeBtn");
+      btn.classList.toggle("btn-primary", focusMode);
+      document.getElementById("filterToolbar").style.display = focusMode ? "none" : "flex";
+      renderBreachMatrix();
+    }
+
+    function renderBreachMatrix() {
+      const wrap = document.getElementById("breachMatrix");
+      if (!wrap) return;
+
+      if (currentExposures.length === 0) {
+        wrap.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;padding:12px 0;">No public breaches found for this email. Still check your main accounts above and verify 2FA.</p>`;
+        return;
       }
-      return 0;
+
+      if (focusMode) {
+        const item = currentExposures[focusIndex] || currentExposures[0];
+        const done = fixedSet.has(item.key);
+        const url = getPasswordResetUrl(item.name, item.domain);
+        wrap.innerHTML = `
+          <div class="focus-card">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--primary);margin-bottom:6px;">
+              ACCOUNT ${focusIndex + 1} OF ${currentExposures.length}
+            </div>
+            <h3 style="font-size:1.35rem;margin-bottom:4px;">${item.name}</h3>
+            <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:14px;">
+              Exposure Date: ${item.date} • Exposed: ${item.dataTypes.join(", ") || "Account credentials"}
+            </div>
+            <a href="${url}" target="_blank" rel="noopener noreferrer"
+               class="btn-pill ${done ? "btn-done" : "btn-primary"}"
+               style="padding:12px 24px;font-size:0.95rem;"
+               onclick="markFixed('${item.key}')">
+              <span class="material-symbols-outlined">${done ? "check_circle" : "open_in_new"}</span>
+              ${done ? "Opened ✓ (Next)" : `Open ${item.name} & Change Password`}
+            </a>
+            <div style="display:flex;justify-content:center;gap:12px;margin-top:18px;">
+              <button class="btn-pill" onclick="focusIndex=Math.max(0,focusIndex-1);renderBreachMatrix()">← Previous</button>
+              <button class="btn-pill" onclick="focusIndex=Math.min(currentExposures.length-1,focusIndex+1);renderBreachMatrix()">Skip / Next →</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const query = (document.getElementById("siteFilterInput")?.value || "").toLowerCase();
+      const filtered = currentExposures.filter(item => {
+        const done = fixedSet.has(item.key);
+        if (currentFilter === "pending" && done) return false;
+        if (currentFilter === "done" && !done) return false;
+        if (currentFilter === "stealer" && !item.isStealer) return false;
+        if (query && !item.name.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        wrap.innerHTML = `<p style="color:var(--text-muted);font-size:0.88rem;padding:10px 0;">No sites match the current filter.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = `<div class="breach-grid">` + filtered.map(item => {
+        const done = fixedSet.has(item.key);
+        const url = getPasswordResetUrl(item.name, item.domain);
+        const tagsHtml = item.sources.map(s =>
+          `<span class="tag-source ${s === "Stealer Log" ? "tag-stealer" : ""}">${s}</span>`
+        ).join("");
+
+        return `
+          <div class="breach-item ${done ? "fixed" : ""}">
+            <div>
+              <div class="breach-top">
+                <div>
+                  <div class="breach-name">${item.name}</div>
+                  <div class="breach-date">Exposure Date: ${item.date}</div>
+                </div>
+                <a href="${url}" target="_blank" rel="noopener noreferrer"
+                   class="btn-pill ${done ? "btn-done" : "btn-primary"}"
+                   onclick="markFixed('${item.key}')">
+                  <span class="material-symbols-outlined">${done ? "check_circle" : "open_in_new"}</span>
+                  ${done ? "Opened ✓" : "Fix Now"}
+                </a>
+              </div>
+              <div class="breach-tags">${tagsHtml}</div>
+            </div>
+            <div class="breach-data">
+              <strong>Exposed data:</strong> ${item.dataTypes.length ? item.dataTypes.join(", ") : "Email / Account metadata"}
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
     }
 
+    /* TAB 2: Password Leak Check (k-Anonymity + Cross-Reference) */
     function togglePasswordVisibility() {
-      const inp = document.getElementById("singlePasswordInput");
-      const btn = document.getElementById("togglePwdBtn");
-      inp.type = inp.type === "password" ? "text" : "password";
-      btn.textContent = inp.type === "password" ? "Show" : "Hide";
+      const inp = document.getElementById("passwordInput");
+      const btn = inp.nextElementSibling;
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Hide";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Show";
+      }
     }
 
-    async function handlePasswordCheck(e) {
-      e.preventDefault();
-      const pwd = document.getElementById("singlePasswordInput").value;
-      if (!pwd) return;
+    async function sha1Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest("SHA-1", buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+    }
 
-      const btn = document.getElementById("checkPwdBtn");
-      const resBox = document.getElementById("singlePasswordResult");
-      btn.disabled = true;
+    async function checkPasswordLeak() {
+      const pw = document.getElementById("passwordInput").value;
+      const box = document.getElementById("pwResultBox");
+      if (!pw) return;
+
+      document.getElementById("pwLoader").classList.add("active");
+      box.className = "alert-box";
+      box.innerHTML = "";
+
+      const fullHash = await sha1Hex(pw);
+      const prefix = fullHash.slice(0, 5);
+      const suffix = fullHash.slice(5);
 
       try {
-        const count = await checkPasswordKAnonymity(pwd);
-        resBox.classList.remove("hidden");
+        const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`);
+        const text = await res.text();
+        const lines = text.split("\n");
+        let count = 0;
+        for (const line of lines) {
+          const [h, c] = line.trim().split(":");
+          if (h === suffix) {
+            count = parseInt(c, 10);
+            break;
+          }
+        }
+
+        document.getElementById("pwLoader").classList.remove("active");
+
         if (count > 0) {
-          resBox.style.backgroundColor = "var(--error-container)";
-          resBox.style.color = "var(--on-error-container)";
-          resBox.innerHTML = `
-            <div class="flex items-start gap-3">
-              <span class="material-symbols-outlined filled text-[24px] shrink-0 mt-0.5">gpp_bad</span>
+          // Cross-reference against active email scan results for password-exposing sites
+          const pwExposingSites = currentExposures.filter(item =>
+            item.isStealer || item.dataTypes.some(t => /password|login|credential/i.test(t))
+          );
+
+          let crossRefHtml = "";
+          if (pwExposingSites.length > 0) {
+            const pills = pwExposingSites.map(s => {
+              const url = getPasswordResetUrl(s.name, s.domain);
+              const done = fixedSet.has(s.key);
+              return `
+                <a href="${url}" target="_blank" rel="noopener noreferrer"
+                   class="btn-pill ${done ? "btn-done" : "btn-primary"}"
+                   style="font-size:0.78rem;padding:5px 11px;"
+                   onclick="markFixed('${s.key}')">
+                  ${done ? `${s.name} ✓` : `Fix ${s.name} ↗`}
+                </a>
+              `;
+            }).join("");
+
+            crossRefHtml = `
+              <div class="leak-sources-box">
+                <div><strong>Likely leaked via these breached accounts from your email scan:</strong></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">${pills}</div>
+                <div style="font-size:0.8rem;">Want to see every exact website in your browser currently saving this password? <button class="link-btn" style="color:inherit;" onclick="switchTab('csvTab', document.querySelectorAll('.mode-tab')[2])">Run Vault CSV Audit →</button></div>
+              </div>
+            `;
+          } else {
+            crossRefHtml = `
+              <div class="leak-sources-box">
+                <div style="font-size:0.82rem;"><strong>Why doesn't this show a specific website?</strong> Zero-knowledge hash checks strip website names for privacy. Run an <strong>Email Scan</strong> first to see which breached sites exposed your passwords, or use <button class="link-btn" style="color:inherit;" onclick="switchTab('csvTab', document.querySelectorAll('.mode-tab')[2])">Vault CSV Audit →</button> to find every saved account using this password.</div>
+              </div>
+            `;
+          }
+
+          box.className = "alert-box danger";
+          box.innerHTML = `
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <span class="material-symbols-outlined">gpp_bad</span>
               <div>
-                <div class="font-bold text-base">Leaked Password — Seen ${count.toLocaleString()} times in public breaches</div>
-                <p class="text-xs sm:text-sm mt-1 opacity-95">Stop using this password immediately. Bots test leaked passwords automatically across Google, Discord, Instagram, and banking apps.</p>
+                <strong>Leaked Password — Seen ${count.toLocaleString()} times in public breaches</strong><br />
+                Stop using this password immediately. Automated bots test leaked passwords across Google, Discord, Instagram, and banking portals.
+                ${crossRefHtml}
               </div>
             </div>
           `;
         } else {
-          resBox.style.backgroundColor = "var(--tertiary-container)";
-          resBox.style.color = "var(--on-tertiary-container)";
-          resBox.innerHTML = `
-            <div class="flex items-start gap-3">
-              <span class="material-symbols-outlined filled text-[24px] shrink-0 mt-0.5">verified_user</span>
-              <div>
-                <div class="font-bold text-base">Clean — Not Found in Public Password Leaks</div>
-                <p class="text-xs sm:text-sm mt-1 opacity-95">This password did not appear in Have I Been Pwned's leaked password database. Make sure it is 12+ characters and unique to one site.</p>
-              </div>
+          box.className = "alert-box safe";
+          box.innerHTML = `
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="material-symbols-outlined">verified</span>
+              <div><strong>Not found in public password dumps.</strong> Still ensure this password is unique and paired with 2FA.</div>
             </div>
           `;
         }
       } catch {
-        resBox.classList.remove("hidden");
-        resBox.style.backgroundColor = "var(--bg-tile-elevated)";
-        resBox.style.color = "var(--text-primary)";
-        resBox.textContent = "Unable to reach HIBP Pwned Passwords API. Check your internet connection.";
-      } finally {
-        btn.disabled = false;
+        document.getElementById("pwLoader").classList.remove("active");
+        box.className = "alert-box danger";
+        box.textContent = "Could not reach Have I Been Pwned API. Check your internet connection or Brave Shields.";
       }
     }
 
-    // =========================================================================
-    // 7. LOCAL CSV VAULT AUDITOR
-    // =========================================================================
-    function parseCsvRows(text) {
-      const rows = [];
-      let row = [];
-      let val = "";
-      let inQuotes = false;
-
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const next = text[i + 1];
-        if (inQuotes) {
-          if (ch === '"' && next === '"') { val += '"'; i++; }
-          else if (ch === '"') { inQuotes = false; }
-          else { val += ch; }
-        } else {
-          if (ch === '"') { inQuotes = true; }
-          else if (ch === ',') { row.push(val); val = ""; }
-          else if (ch === '\r' && next === '\n') { row.push(val); rows.push(row); row = []; val = ""; i++; }
-          else if (ch === '\n' || ch === '\r') { row.push(val); rows.push(row); row = []; val = ""; }
-          else { val += ch; }
-        }
-      }
-      if (val.length > 0 || row.length > 0) { row.push(val); rows.push(row); }
-      return rows;
-    }
-
-    async function handleCsvUpload(event) {
-      const file = event.target.files[0];
+    /* TAB 3: Local CSV Vault Audit */
+    async function auditCsvFile(event) {
+      const file = event.target.files?.[0];
       if (!file) return;
-      const text = await file.text();
-      event.target.value = "";
 
-      const rows = parseCsvRows(text).filter(r => r.some(c => c.trim() !== ""));
-      if (rows.length < 2) {
-        showToast("CSV file appears empty.");
+      const loader = document.getElementById("csvLoader");
+      const status = document.getElementById("csvStatus");
+      const wrap = document.getElementById("csvResultsWrap");
+      loader.classList.add("active");
+      wrap.innerHTML = "";
+
+      const text = await file.text();
+      const lines = text.split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) {
+        loader.classList.remove("active");
+        status.textContent = "CSV file appears empty.";
         return;
       }
 
-      const headers = rows[0].map(h => h.trim().toLowerCase());
-      const urlIdx = headers.findIndex(h => ["url", "login_uri", "website", "origin", "domain", "name", "title"].includes(h));
-      const userIdx = headers.findIndex(h => ["username", "login_username", "email", "user"].includes(h));
-      const pwdIdx = headers.findIndex(h => ["password", "login_password", "pass"].includes(h));
+      const headers = lines[0].split(",").map(h => h.trim().toLowerCase().replace(/^"|"$/g, ""));
+      const idxName = headers.findIndex(h => h.includes("name") || h.includes("title"));
+      const idxUrl = headers.findIndex(h => h.includes("url") || h.includes("origin"));
+      const idxUser = headers.findIndex(h => h.includes("user"));
+      const idxPass = headers.findIndex(h => h.includes("pass"));
 
-      if (pwdIdx === -1) {
-        showToast("Could not find a 'password' column in this CSV.");
+      if (idxPass === -1) {
+        loader.classList.remove("active");
+        status.textContent = "Could not find a 'password' column in this CSV.";
         return;
       }
 
       const entries = [];
-      const pwdFreq = new Map();
+      const prefixMap = new Map();
 
-      for (let i = 1; i < rows.length; i++) {
-        const r = rows[i];
-        const pwd = (r[pwdIdx] || "").trim();
-        if (!pwd) continue;
-        const url = urlIdx !== -1 ? (r[urlIdx] || "").trim() : "Saved Site";
-        const username = userIdx !== -1 ? (r[userIdx] || "").trim() : "";
-        pwdFreq.set(pwd, (pwdFreq.get(pwd) || 0) + 1);
-        entries.push({ url, username, password: pwd });
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g)?.map(c => c.replace(/^"|"$/g, "")) || [];
+        const pw = cols[idxPass];
+        if (!pw) continue;
+        const hash = await sha1Hex(pw);
+        const prefix = hash.slice(0, 5);
+        const suffix = hash.slice(5);
+        entries.push({
+          name: cols[idxName] || cols[idxUrl] || `Account #${i}`,
+          url: cols[idxUrl] || "",
+          user: cols[idxUser] || "",
+          prefix,
+          suffix
+        });
+        prefixMap.set(prefix, null);
       }
 
-      const progressBox = document.getElementById("csvProgressBox");
-      const statusText = document.getElementById("csvStatusText");
-      const percentText = document.getElementById("csvPercentText");
-      const progressBar = document.getElementById("csvProgressBar");
-      const resultsArea = document.getElementById("csvResultsArea");
+      status.textContent = `Checking ${entries.length} saved accounts against HIBP k-Anonymity ranges...`;
 
-      progressBox.classList.remove("hidden");
-      resultsArea.classList.add("hidden");
-
-      const uniquePwds = Array.from(pwdFreq.keys());
-      const leakCache = new Map();
-
-      for (let i = 0; i < uniquePwds.length; i++) {
-        const p = uniquePwds[i];
-        try { leakCache.set(p, await checkPasswordKAnonymity(p)); }
-        catch { leakCache.set(p, 0); }
-        const pct = Math.round(((i + 1) / uniquePwds.length) * 100);
-        statusText.textContent = `Checking unique password ${i + 1} of ${uniquePwds.length}...`;
-        percentText.textContent = `${pct}%`;
-        progressBar.style.width = `${pct}%`;
-      }
-
-      let leakedCnt = 0;
-      let reusedCnt = 0;
-      const flagged = [];
-
-      entries.forEach(item => {
-        const leakCount = leakCache.get(item.password) || 0;
-        const reuseCount = pwdFreq.get(item.password) || 1;
-        if (leakCount > 0) leakedCnt++;
-        if (reuseCount > 1) reusedCnt++;
-        if (leakCount > 0 || reuseCount > 1 || item.password.length < 10) {
-          flagged.push({ ...item, leakCount, reuseCount });
+      await Promise.all([...prefixMap.keys()].map(async prefix => {
+        try {
+          const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`);
+          const txt = await res.text();
+          const suffixes = new Map();
+          txt.split("\n").forEach(l => {
+            const [s, c] = l.trim().split(":");
+            if (s) suffixes.set(s, parseInt(c, 10));
+          });
+          prefixMap.set(prefix, suffixes);
+        } catch {
+          prefixMap.set(prefix, new Map());
         }
-      });
+      }));
 
-      flagged.sort((a, b) => b.leakCount - a.leakCount || b.reuseCount - a.reuseCount);
+      loader.classList.remove("active");
 
-      document.getElementById("csvSummaryStrip").innerHTML = `
-        <div class="rounded-2xl p-4" style="background-color: var(--bg-tile-elevated);">
-          <div class="text-xs" style="color: var(--text-secondary);">Total Logins Audited</div>
-          <div class="text-2xl font-extrabold mt-0.5">${entries.length}</div>
-        </div>
-        <div class="rounded-2xl p-4" style="background-color: var(--error-container); color: var(--on-error-container);">
-          <div class="text-xs font-semibold">Leaked Passwords</div>
-          <div class="text-2xl font-extrabold mt-0.5">${leakedCnt}</div>
-        </div>
-        <div class="rounded-2xl p-4" style="background-color: var(--primary-tonal); color: var(--primary);">
-          <div class="text-xs font-semibold">Reused Passwords</div>
-          <div class="text-2xl font-extrabold mt-0.5">${reusedCnt}</div>
-        </div>
-      `;
+      const compromised = entries.map(e => {
+        const count = prefixMap.get(e.prefix)?.get(e.suffix) || 0;
+        return { ...e, count };
+      }).filter(e => e.count > 0);
 
-      const listGrid = document.getElementById("csvListGrid");
-      if (flagged.length === 0) {
-        listGrid.innerHTML = `<div class="col-span-full rounded-2xl p-5 text-center text-sm font-bold" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container);">Every password in your CSV is unique, strong, and uncompromised!</div>`;
-      } else {
-        listGrid.innerHTML = flagged.map(item => {
-          const host = item.url.replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0] || item.url;
-          const fixUrl = getPasswordResetUrl(host, host);
-          const key = host.toLowerCase();
-          const isDone = fixedSites.has(key);
-
-          const tags = [];
-          if (item.leakCount > 0) tags.push(`<span class="src-badge stealer">Leaked ${item.leakCount.toLocaleString()}x</span>`);
-          if (item.reuseCount > 1) tags.push(`<span class="src-badge">Reused ${item.reuseCount}x</span>`);
-          if (item.password.length < 10) tags.push(`<span class="src-badge">Short (&lt;10)</span>`);
-
-          return `
-            <div class="bento-subcard p-4 flex items-center justify-between gap-3 ${isDone ? 'is-fixed' : ''}">
-              <div class="min-w-0 space-y-1">
-                <div class="font-bold text-sm truncate">${escapeHtml(host)}</div>
-                ${item.username ? `<div class="text-xs truncate" style="color: var(--text-secondary);">${escapeHtml(item.username)}</div>` : ""}
-                <div class="flex flex-wrap gap-1 pt-0.5">${tags.join("")}</div>
-              </div>
-              <a href="${escapeHtml(fixUrl)}"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="fix-pill shrink-0 ${isDone ? 'done' : ''}"
-                 onclick="markSiteFixed('${escapeHtml(key)}')">
-                <span>${isDone ? 'Opened ✓' : 'Fix Now ↗'}</span>
-              </a>
-            </div>
-          `;
-        }).join("");
+      if (compromised.length === 0) {
+        status.innerHTML = `<span style="color:var(--success);font-weight:600;">✓ Audited ${entries.length} accounts — 0 leaked passwords found in your CSV.</span>`;
+        return;
       }
 
-      progressBox.classList.add("hidden");
-      resultsArea.classList.remove("hidden");
-      showToast("CSV audit complete! Remember to delete the CSV file from Downloads.");
+      status.innerHTML = `<span style="color:var(--danger);font-weight:600;">⚠️ Found ${compromised.length} saved accounts using leaked passwords (out of ${entries.length} checked):</span>`;
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Website / App</th>
+              <th>Username</th>
+              <th>Breach Hits</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${compromised.map((c, idx) => {
+              const resetUrl = getPasswordResetUrl(c.name, c.url);
+              const key = `csv_${idx}_${c.name.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
+              const done = fixedSet.has(key);
+              return `
+                <tr>
+                  <td><strong>${c.name}</strong></td>
+                  <td>${c.user || "—"}</td>
+                  <td style="color:var(--danger);font-weight:600;">${c.count.toLocaleString()} times</td>
+                  <td>
+                    <a href="${resetUrl}" target="_blank" rel="noopener noreferrer"
+                       class="btn-pill ${done ? "btn-done" : "btn-primary"}"
+                       style="padding:5px 12px;font-size:0.78rem;"
+                       onclick="markFixed('${key}')">
+                      ${done ? "Opened ✓" : "Fix Now ↗"}
+                    </a>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
     }
-
-    // Initialize badge on load
-    document.getElementById("fixedCountBadge").textContent = fixedSites.size;
   </script>
 </body>
 </html>
