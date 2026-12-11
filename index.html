@@ -774,7 +774,7 @@
           <div class="matrix-toolbar">
             <div>
               <h3 style="font-size:1rem;" id="matrixTitle">Step 2: Discovered Exposures (0)</h3>
-              <p style="font-size:0.8rem;color:var(--text-muted);">Clicking "Fix Now" opens that site's password reset page and marks it green.</p>
+              <p style="font-size:0.8rem;color:var(--text-muted);">Clicking "Fix Now" opens that site's page and marks it green.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <button class="btn-pill" id="focusModeBtn" onclick="toggleFocusMode()">
@@ -869,6 +869,8 @@
       "snapchat.com": "https://accounts.snapchat.com/accounts/password_reset_request",
       "twitch.tv": "https://www.twitch.tv/settings/security",
       "aptoide.com": "https://en.aptoide.com/",
+      "cutout.pro": "https://www.cutout.pro/",
+      "memechat.app": "https://www.memechat.app/",
       "mathway.com": "https://www.mathway.com/"
     };
 
@@ -935,10 +937,13 @@
 
       if (PASSWORD_URLS[clean]) return PASSWORD_URLS[clean];
       for (const [k, url] of Object.entries(PASSWORD_URLS)) {
-        if (clean.includes(k.replace(".com", ""))) return url;
+        const root = k.split(".")[0];
+        if (root.length > 3 && clean.includes(root)) return url;
       }
-      if (clean.includes(".")) return `https://${clean}/forgot-password`;
-      return `https://www.google.com/search?q=${encodeURIComponent(siteName + " change password")}`;
+
+      if (clean.includes(".")) return `https://${clean}/`;
+
+      return `https://www.google.com/search?q=${encodeURIComponent(siteName + " login reset password")}`;
     }
 
     function markFixed(key) {
@@ -1163,7 +1168,7 @@
                style="padding:12px 24px;font-size:0.95rem;"
                onclick="markFixed('${item.key}')">
               <span class="material-symbols-outlined">${done ? "check_circle" : "open_in_new"}</span>
-              ${done ? "Opened ✓ (Next)" : `Open ${item.name} & Change Password`}
+              ${done ? "Opened ✓ (Next)" : `Open ${item.name}`}
             </a>
             <div style="display:flex;justify-content:center;gap:12px;margin-top:18px;">
               <button class="btn-pill" onclick="focusIndex=Math.max(0,focusIndex-1);renderBreachMatrix()">← Previous</button>
@@ -1269,7 +1274,6 @@
         document.getElementById("pwLoader").classList.remove("active");
 
         if (count > 0) {
-          // Cross-reference against active email scan results for password-exposing sites
           const pwExposingSites = currentExposures.filter(item =>
             item.isStealer || item.dataTypes.some(t => /password|login|credential/i.test(t))
           );
